@@ -36,6 +36,7 @@ type Server struct {
 	imageAccountMu    sync.Mutex
 	imageAccountSlots map[string]chan struct{}
 	versions          *versionService
+	bodyLimits        bodyLimitCache
 }
 
 func New(store Store) *Server {
