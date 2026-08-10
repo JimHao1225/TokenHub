@@ -225,7 +225,7 @@ func (s *Server) handleAdminPlaygroundChatStream(w http.ResponseWriter, r *http.
 		return
 	}
 	var req ChatCompletionRequest
-	if err := s.decodeJSONLimit(w, r, &req, s.config.MaxMultimodalRequestBytes); err != nil {
+	if err := s.decodeJSONLimit(w, r, &req, s.effectiveMultimodalRequestLimit()); err != nil {
 		writeError(w, r, err)
 		return
 	}
